@@ -108,13 +108,16 @@ Do not silently "clean up" these, they are existing behaviour:
   `false`, so the `if (!CheckForInitError(...))` in `Init` never skips `SetInit`. That is a leftover
   of the Java original, which had a checked `WrongParameterException`. Keep the shape, new checks go
   into `CheckForInitError` as another `throw`.
-- **The port and the Java original drift apart from 1.0.10.0 on.** Up to 1.0.9.0 the C# code was a
+- **The port and the Java original are kept in sync by hand.** Up to 1.0.9.0 the C# code was a
   literal translation of `LinearCongruenceGenerator.java`, typos in the message texts included. Two
-  bugs were fixed in 1.0.10.0 that the Java code still has: `CheckForInitError` threw a
-  `TypeLoadException` (the port's stand-in for the Java `WrongParameterException`) instead of an
-  `ArgumentOutOfRangeException`, and `NextDouble` returned the raw state, which made it a duplicate
-  of `NextLong`. Do not "resync" that from the Java repository. The Java class also has getters and
-  setters for m, a, b and y, the C# class deliberately does not.
+  bugs were fixed on both sides at the same time, here in 1.0.10.0 and in the Java repository in its
+  1.0.2.0: the parameter check threw the wrong exception type, and `NextDouble` returned the raw
+  state, which made it a duplicate of `NextLong`. The exception types stay different on purpose,
+  `ArgumentOutOfRangeException` here and `IllegalArgumentException` there. Before 1.0.10.0 this
+  method threw a `TypeLoadException`, the port's stand-in for the Java `WrongParameterException`
+  whose class was never committed in the Java repository at all, so that code did not even compile.
+  The Java class also has getters and setters for m, a, b and y, the C# class deliberately does not.
+  A change to the algorithm belongs into both repositories.
 - **`NextInt` truncates.** The cast from `long` to `int` is unchecked, so with the sample parameter
   `m = 2^32` roughly half of the values come back negative. That is intended and covered by a test,
   it is not a sign error.
