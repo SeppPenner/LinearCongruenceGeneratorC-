@@ -18,11 +18,15 @@ https://github.com/SeppPenner/LinearCongruenceGenerator/blob/master/README.md
 ```csharp
 public class ExampleUsage
 {
-    private LinearCongruenceGenerator _random = new LinearCongruenceGenerator(
-        (long)Math.Pow(2, 32), 1664525, 1013904223, 0);
+    private LinearCongruenceGenerator random = new((long)Math.Pow(2, 32), 1664525, 1013904223, 0);
 }
 ```
 See https://en.wikipedia.org/wiki/Linear_congruential_generator for good parameters.
+
+`NextLong` returns the generated value, `NextInt` returns it truncated to 32 bits, and `NextDouble`
+returns it divided by the m value, which is in the range [0, 1) as long as the parameters are not
+negative. The m value must be larger than 0, and the a and b values must be smaller than the m
+value, otherwise the constructor throws an `ArgumentOutOfRangeException`.
 
 Change history
 --------------
