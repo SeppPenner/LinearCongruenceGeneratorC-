@@ -1,5 +1,6 @@
 # Change history
 
+* **Version 1.0.12.0 (2026-12-18)** : Updated the NuGet packages and added Net 11.0 as a target framework.
 * **Version 1.0.11.0 (2026-12-18)** : Updated the NuGet packages and added Net 11.0 as a target framework.
 * **Version 1.0.10.0 (2026-08-13)** : Updated nuget packages, moved to Net 10.0, added a test project, fixed the parameter check to throw an ArgumentOutOfRangeException instead of a TypeLoadException and to reject an m value of 0 or less, fixed NextDouble to return the generated value divided by the m value.
 * **Version 1.0.9.0 (2025-01-07)** : Updated Nuget packages, added audit mode, moved to Net9.0.
